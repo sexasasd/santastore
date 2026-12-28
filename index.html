@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSanta Store | Eletrônicos, Casa, Moda e mais</title>
+  <meta name="description" content="Loja online com produtos de todos os nichos de R$ 1.300 a R$ 2.100. Pagamento seguro via Stone, Pix e cartão." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>🚚 Frete grátis em todo o Brasil para pedidos acima de R$ 1.300</span>
+      <span class="topbar-right">💳 Até 12x sem juros no cartão · ⚡ Pix com aprovação imediata</span>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div class="container header-main">
+      <a href="#" class="logo" id="logoLink" aria-label="SSanta Store - Início">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">SSanta<span>Store</span></span>
+      </a>
+
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Busque por produto, marca ou departamento..." aria-label="Buscar produtos" />
+        <button id="searchBtn" class="search-btn" aria-label="Buscar">🔍</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="wishlistBtn" title="Favoritos">♡ <span class="badge-count" id="wishCount">0</span></button>
+        <button class="cart-btn" id="cartBtn" title="Meu carrinho">
+          🛒 <span>Meu carrinho</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu de departamentos -->
+    <nav class="dept-nav" aria-label="Departamentos">
+      <div class="container dept-nav-inner" id="deptNav"></div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Banner principal -->
+    <section class="container hero">
+      <div class="hero-slide active" data-slide="0">
+        <div class="hero-content">
+          <span class="hero-tag">SEMANA SSANTA · OFERTAS DE R$ 1.300 A R$ 2.100</span>
+          <h1>Tecnologia, casa e estilo<br /><strong>com preço de verdade</strong></h1>
+          <p>Escolha entre mais de 90 produtos selecionados de todos os nichos. Parcele em até 12x sem juros ou pague no Pix.</p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" onclick="document.getElementById('ofertas').scrollIntoView({behavior:'smooth'})">Ver ofertas</button>
+            <button class="btn btn-outline" onclick="document.getElementById('departamentos').scrollIntoView({behavior:'smooth'})">Explorar departamentos</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-art-card c1">📱</div>
+          <div class="hero-art-card c2">💻</div>
+          <div class="hero-art-card c3">🎧</div>
+          <div class="hero-art-card c4">📺</div>
+          <div class="hero-art-card c5">🚴</div>
+        </div>
+      </div>
+      <div class="hero-dots" id="heroDots"></div>
+    </section>
+
+    <!-- Selos de confiança -->
+    <section class="container trust-strip">
+      <div class="trust-item">🔒 <div><strong>Compra 100% segura</strong><span>Pagamento processado pela Stone</span></div></div>
+      <div class="trust-item">🚚 <div><strong>Entrega para todo o Brasil</strong><span>Rastreio em tempo real</span></div></div>
+      <div class="trust-item">💳 <div><strong>Até 12x sem juros</strong><span>Cartão, Pix e Boleto</span></div></div>
+      <div class="trust-item">↩️ <div><strong>7 dias para trocar</strong><span>Compra tranquila</span></div></div>
+    </section>
+
+    <!-- Departamentos -->
+    <section class="container section" id="departamentos">
+      <div class="section-head">
+        <h2>Compre por departamento</h2>
+        <span class="section-sub">Todos os nichos em um só lugar</span>
+      </div>
+      <div class="dept-grid" id="deptGrid"></div>
+    </section>
+
+    <!-- Ofertas / catálogo com filtros -->
+    <section class="container section" id="ofertas">
+      <div class="section-head">
+        <h2>Ofertas do dia <span class="fire">🔥</span></h2>
+        <div class="countdown" id="countdown"><span>Termina em</span> <strong id="timer">--:--:--</strong></div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-scroll" id="filterChips"></div>
+        <div class="filter-right">
+          <label for="sortSelect">Ordenar:</label>
+          <select id="sortSelect">
+            <option value="destaque">Destaques</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="avaliacao">Melhor avaliados</option>
+            <option value="nome">Nome (A-Z)</option>
+          </select>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+      </div>
+
+      <div class="product-grid" id="catalogGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div>🔎</div>
+        <h3>Nenhum produto encontrado</h3>
+        <p>Tente outro termo de busca ou escolha outro departamento.</p>
+        <button class="btn btn-primary" id="clearFiltersBtn">Limpar filtros</button>
+      </div>
+    </section>
+
+    <!-- Vitrines por departamento (estilo magazine) -->
+    <div id="categorySections"></div>
+
+    <!-- Newsletter / CTA -->
+    <section class="container section promo-banner">
+      <div>
+        <span class="hero-tag">CLUBE SSANTA</span>
+        <h2>Receba ofertas antes de todo mundo</h2>
+        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e cupons da semana.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" required placeholder="Seu melhor e-mail" />
+        <button type="submit" class="btn btn-primary">Quero receber</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo footer-logo"><span class="logo-mark">S</span><span class="logo-text">SSanta<span>Store</span></span></div>
+        <p>Sua loja online com produtos de todos os nichos, do eletrônico ao dia a dia. Preços de R$ 1.300 a R$ 2.100 com pagamento seguro Stone.</p>
+      </div>
+      <div>
+        <h4>Departamentos</h4>
+        <ul id="footerDepts"></ul>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#">Sobre a loja</a></li>
+          <li><a href="#">Política de entrega</a></li>
+          <li><a href="#">Trocas e devoluções</a></li>
+          <li><a href="#">Termos de uso</a></li>
+          <li><a href="#">Privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Formas de pagamento</h4>
+        <div class="pay-badges">
+          <span>💳 Cartão de Crédito</span>
+          <span>⚡ Pix</span>
+          <span>🧾 Boleto</span>
+          <span>🔒 Stone Pagamentos</span>
+        </div>
+        <h4 style="margin-top:18px">Atendimento</h4>
+        <p class="small">Seg. a Sex., 9h às 18h<br />contato@ssantastore.com.br</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 SSanta Store. Todos os direitos reservados.</span>
+      <span>Loja preparada para integração de pagamentos Stone (Pagar.me v5)</span>
+    </div>
+  </footer>
+
+  <!-- Modal de detalhes do produto -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal product-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="productModal" aria-label="Fechar">✕</button>
+      <div class="product-modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Gaveta do carrinho -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" hidden aria-label="Carrinho de compras">
+    <div class="drawer-head">
+      <h3>🛒 Meu carrinho <span id="drawerCount">(0)</span></h3>
+      <button class="modal-close" id="closeCartBtn" aria-label="Fechar">✕</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="subtotal-row"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
+      <div class="shipping-note">🚚 Frete grátis (pedidos a partir de R$ 1.300)</div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Finalizar compra</button>
+      <p class="checkout-hint">Pagamento processado com segurança pela Stone · Pix, cartão em até 12x ou boleto</p>
+    </div>
+  </aside>
+
+  <!-- Modal de checkout / integração Stone -->
+  <div class="modal-backdrop" id="checkoutModal" hidden>
+    <div class="modal checkout-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="checkoutModal" aria-label="Fechar">✕</button>
+      <div id="checkoutModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="checkout-config.js"></script>
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
