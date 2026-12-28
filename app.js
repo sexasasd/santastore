@@ -63,9 +63,11 @@
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="hero-art-card c1">📱</div><div class="hero-art-card c2">💻</div>
-        <div class="hero-art-card c3">🎧</div><div class="hero-art-card c4">📺</div>
-        <div class="hero-art-card c5">🚴</div>
+        <div class="hero-art-card c1"><img src="assets/P001.jpg" alt="" /></div>
+        <div class="hero-art-card c2"><img src="assets/P006.jpg" alt="" /></div>
+        <div class="hero-art-card c3"><img src="assets/P016.jpg" alt="" /></div>
+        <div class="hero-art-card c4"><img src="assets/P011.jpg" alt="" /></div>
+        <div class="hero-art-card c5"><img src="assets/P046.jpg" alt="" /></div>
       </div>`;
     [...dotsEl.children].forEach((d, n) => d.classList.toggle('active', n === i));
   }
@@ -154,10 +156,10 @@
     const liked = wishlist.includes(p.id);
     return `
       <article class="product-card" data-id="${p.id}">
-        <div class="card-art" style="background:${p.categoryColor}" data-open="${p.id}">
+        <div class="card-art" data-open="${p.id}">
           <span class="card-badge ${p.badge.cls}">${p.badge.label}</span>
           <button class="wish-btn ${liked ? 'active' : ''}" data-wish="${p.id}" aria-label="Favoritar">${liked ? '♥' : '♡'}</button>
-          ${p.icon}
+          <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22><text y=%22.9em%22 font-size=%2290%22>${p.icon}</text></svg>'" />
         </div>
         <div class="card-body">
           <span class="card-dept">${p.categoryIcon} ${p.categoryName}</span>
@@ -226,7 +228,7 @@
     if (!p) return;
     const parc = (p.price / 10).toFixed(2).replace('.', ',');
     $('#productModalBody').innerHTML = `
-      <div class="product-modal-art" style="background:${p.categoryColor}">${p.icon}</div>
+      <div class="product-modal-art"><img src="${p.image}" alt="${p.name}" /></div>
       <div>
         <span class="pm-dept">${p.categoryIcon} ${p.categoryName}</span>
         <h2 class="pm-title">${p.name}</h2>
@@ -299,7 +301,7 @@
       const p = PRODUCTS.find(y => y.id === x.id);
       if (!p) return '';
       return `<div class="cart-item">
-        <div class="cart-item-art" style="background:${p.categoryColor}">${p.icon}</div>
+        <div class="cart-item-art"><img src="${p.image}" alt="${p.name}" /></div>
         <div>
           <h4>${p.name}</h4>
           <div class="cart-item-price">${fmt(p.price * x.qty)}</div>

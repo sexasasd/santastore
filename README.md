@@ -3,6 +3,7 @@
 Loja estática (HTML + CSS + JavaScript puro) pronta para publicar gratuitamente no **GitHub Pages**, com:
 
 - **90 produtos** em **18 departamentos** (todos os nichos), todos na faixa de **R$ 1.300 a R$ 2.100**
+- **Fotos reais** dos produtos hospedadas em `assets/` (90 imagens, sem depender de links externos)
 - Departamentos separados em vitrines (estilo loja de departamentos), busca, filtros e ordenação
 - Carrinho com favoritos e persistência local (`localStorage`)
 - Layout responsivo (celular, tablet e desktop)
@@ -15,30 +16,26 @@ Loja estática (HTML + CSS + JavaScript puro) pronta para publicar gratuitamente
 | `index.html` | Estrutura da loja |
 | `styles.css` | Visual e responsividade |
 | `products.js` | Catálogo e departamentos |
+| `assets/` | 90 fotos reais (`P001.jpg` … `P090.jpg`, licenças livres Wikimedia Commons) |
 | `app.js` | Busca, filtros, carrinho, modais e checkout |
 | `checkout-config.js` | **Configuração da Stone** (endpoint de checkout / link direto) |
 | `.nojekyll` | Garante publicação correta no GitHub Pages |
 
 ## Publicar no GitHub Pages (grátis)
 
-1. Crie uma conta em https://github.com (se ainda não tiver).
-2. Clique em **New repository** → nome ex.: `ssanta-store` → **Public** → criar.
-3. No repositório, clique em **uploading an existing file** e envie **todos** os arquivos desta pasta (`loja-online`), inclusive `.nojekyll`.
-4. Vá em **Settings → Pages → Build and deployment**:
-   - Source: **Deploy from a branch**
-   - Branch: `main` / `(root)` → **Save**
-5. Aguarde 1–2 minutos. O site ficará em:
-   `https://SEU-USUARIO.github.io/ssanta-store/`
+Site já publicado em: **https://sexasasd.github.io/santastore/**
+Repositório: **https://github.com/sexasasd/santastore**
 
-> Alternativa via terminal (Git instalado):
+Para publicar de novo em outra conta:
+1. Crie um repositório público chamado `santastore`.
+2. Envie toda esta pasta (inclusive `assets/` e `.nojekyll`).
+3. Vá em **Settings → Pages → Build and deployment**: Source = `Deploy from a branch`, Branch = `main` / `(root)` → **Save**.
+
+> Para atualizar o site após editar arquivos:
 > ```bash
-> cd loja-online
-> git init
 > git add .
-> git commit -m "Loja SSanta Store"
-> git branch -M main
-> git remote add origin https://github.com/SEU-USUARIO/ssanta-store.git
-> git push -u origin main
+> git commit -m "Atualizacao da loja"
+> git push
 > ```
 
 ## Próxima etapa: integrar a conta Stone (e-commerce)

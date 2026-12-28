@@ -165,6 +165,7 @@ const PRODUCTS = RAW_PRODUCTS.map((row, index) => {
   const oldPrice = Math.round((price * (1.10 + (index % 4) * 0.04)) / 10) * 10 - 0.01;
   return {
     id: 'P' + String(index + 1).padStart(3, '0'),
+    image: 'assets/P' + String(index + 1).padStart(3, '0') + '.jpg',
     category,
     categoryName: cat.name,
     categoryIcon: cat.icon,
