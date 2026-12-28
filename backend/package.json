@@ -1,0 +1,13 @@
+{
+  "name": "ssanta-store-stone-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend de checkout Stone/Pagar.me v5 para a SSanta Store",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
